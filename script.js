@@ -88,24 +88,28 @@ function updateCartIcon() {
     }
 }
 
-// Add to Cart
-function addToCart(productId) {
+// Add to Cart with Quantity
+function addToCart(productId, quantity = 1) {
     const product = products.find(p => p.id === productId);
     if (!product) return;
 
     const existingItem = cart.find(item => item.id === productId);
 
+    // Ensure quantity is an integer
+    quantity = parseInt(quantity);
+    if (isNaN(quantity) || quantity < 1) quantity = 1;
+
     if (existingItem) {
-        existingItem.quantity++;
+        existingItem.quantity += quantity;
     } else {
         cart.push({
             ...product,
-            quantity: 1
+            quantity: quantity
         });
     }
 
     saveCart();
-    alert(`${product.name} added to cart!`);
+    alert(`${quantity} x ${product.name} added to cart!`);
 }
 
 // Remove from Cart

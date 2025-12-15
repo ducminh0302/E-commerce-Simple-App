@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,15 +8,16 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    
+
     <!-- Navbar -->
     <header>
         <div class="container navbar">
-            <a href="index.html" class="logo">ModernShop.</a>
-            
+            <a href="landing.html" class="logo">ModernShop.</a>
+
             <nav class="nav-links">
-                <a href="index.html" class="active">Home</a>
+                <a href="landing.html" class="active">Home</a>
                 <a href="index.html#products">Products</a>
                 <a href="contact.html">Contact</a>
             </nav>
@@ -34,14 +36,15 @@
     <section class="hero">
         <div class="container">
             <h1>Discover Quality & Style</h1>
-            <p>Shop the latest trends in electronics, fashion, and home accessories using our simple, fast, and secure platform.</p>
+            <p>Shop the latest trends in electronics, fashion, and home accessories using our simple, fast, and secure
+                platform.</p>
         </div>
     </section>
 
     <!-- Main Content -->
     <main class="container" id="products">
         <h2 class="section-title">Featured Products</h2>
-        
+
         <div class="products-grid" id="product-list">
             <!-- Products will be injected here by JS -->
         </div>
@@ -82,7 +85,7 @@
     <script>
         // Render products specifically for Homepage
         const productListDOM = document.getElementById('product-list');
-        
+
         if (productListDOM) {
             productListDOM.innerHTML = products.map(product => `
                 <div class="product-card">
@@ -100,4 +103,5 @@
         }
     </script>
 </body>
+
 </html>
