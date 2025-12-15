@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | ModernShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 4rem 0;
+        }
+
+        .detail-image {
+            background-color: var(--secondary-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .detail-category {
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .detail-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">ModernShop.</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#products">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="login.html">Login</a>
+                <div class="cart-icon" onclick="window.location.href='cart.html'">
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail -->
+    <main class="container">
+        <div id="product-detail" class="product-detail-container">
+            <!-- Content Injected Here -->
+        </div>
+    </main>
+
+    <!-- Main JS -->
+    <script src="script.js"></script>
+
+    <!-- Page Logic -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const productId = parseInt(params.get('id'));
+
+        const product = products.find(p => p.id === productId);
+        const container = document.getElementById('product-detail');
+
+        if (product) {
+            container.innerHTML = `
+                <div class="detail-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="detail-info">
+                    <span class="detail-category">${product.category}</span>
+                    <h1>${product.name}</h1>
+                    <div class="detail-price">$${product.price}</div>
+                    <p class="detail-description">${product.description}</p>
+                    
+                    <button class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.125rem;" 
+                        onclick="addToCart(${product.id})">
+                        Add to Cart
+                    </button>
+                    <a href="index.html" class="btn btn-outline" style="margin-left: 1rem;">Back to Shop</a>
+                </div>
+            `;
+        } else {
+            container.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 4rem;">
+                    <h2>Product not found</h2>
+                    <br>
+                    <a href="index.html" class="btn btn-primary">Go Home</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

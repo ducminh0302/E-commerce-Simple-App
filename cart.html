@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | ModernShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">ModernShop.</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#products">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="login.html">Login</a>
+                <div class="cart-icon" onclick="window.location.href='cart.html'">
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem;">
+        <h1 class="section-title" style="text-align: left;">Your Shopping Cart</h1>
+
+        <div id="cart-content">
+            <!-- Injected by JS -->
+        </div>
+    </main>
+
+    <!-- Main JS -->
+    <script src="script.js"></script>
+
+    <!-- Page Logic -->
+    <script>
+        const cartContentDiv = document.getElementById('cart-content');
+
+        function renderCart() {
+            // Cart is global from script.js
+            if (cart.length === 0) {
+                cartContentDiv.innerHTML = `
+                    <p style="font-size: 1.25rem; color: var(--text-light);">Your cart is empty.</p>
+                    <br>
+                    <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                `;
+                return;
+            }
+
+            let tableHTML = `
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    tbody>
+            `;
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                tableHTML += `
+                    <tr>
+                        <td>
+                            <div class="cart-item-info">
+                                <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+                                <span>${item.name}</span>
+                            </div>
+                        </td>
+                        <td>$${item.price}</td>
+                        <td>
+                            <input type="number" class="qty-input" value="${item.quantity}" min="1" 
+                                onchange="updateQuantity(${item.id}, this.value)">
+                        </td>
+                        <td>$${itemTotal}</td>
+                        <td>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `</tbody></table>`;
+
+            const summaryHTML = `
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>$${subtotal}</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span>$${subtotal}</span>
+                    </div>
+                    <br>
+                    <button class="btn btn-primary" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+                </div>
+            `;
+
+            cartContentDiv.innerHTML = tableHTML + summaryHTML;
+        }
+
+        // Initial Render
+        renderCart();
+    </script>
+</body>
+
+</html>

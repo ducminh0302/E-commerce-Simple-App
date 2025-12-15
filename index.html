@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModernShop | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">ModernShop.</a>
+            
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="index.html#products">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="login.html">Login</a>
+                <div class="cart-icon" onclick="window.location.href='cart.html'">
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Discover Quality & Style</h1>
+            <p>Shop the latest trends in electronics, fashion, and home accessories using our simple, fast, and secure platform.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" id="products">
+        <h2 class="section-title">Featured Products</h2>
+        
+        <div class="products-grid" id="product-list">
+            <!-- Products will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ModernShop</h3>
+                    <p>Your one-stop shop for premium goods. Quality guaranteed with every purchase.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#products">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 ModernShop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Render products specifically for Homepage
+        const productListDOM = document.getElementById('product-list');
+        
+        if (productListDOM) {
+            productListDOM.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <a href="product.html?id=${product.id}" class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category">${product.category}</span>
+                        <a href="product.html?id=${product.id}"><h3 class="product-title">${product.name}</h3></a>
+                        <div class="product-price">$${product.price}</div>
+                        <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
